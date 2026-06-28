@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试 data.js</title>
+</head>
+<body>
+    <h1>测试 data.js 加载</h1>
+    <div id="result"></div>
+    
+    <script src="data.js"></script>
+    <script>
+        var result = document.getElementById('result');
+        try {
+        if (typeof fullCoursesData !== 'undefined') {
+            result.innerHTML += '<p style="color:green;">✅ fullCoursesData 已定义，共 ' + fullCoursesData.length + ' 门课程</p>';
+            // 显示每门课程的标题和分类
+            for (var i = 0; i < fullCoursesData.length; i++) {
+                var c = fullCoursesData[i];
+                result.innerHTML += '<p style="color:blue;margin-left:20px;">' +
+                    '课程' + (i+1) + ': ' + c.title + ' | 分类:' + c.category + ' | 级别:' + c.level + '</p>';
+            }
+        } else {
+                result.innerHTML += '<p style="color:red;">❌ fullCoursesData 未定义</p>';
+            }
+            if (typeof papersData !== 'undefined') {
+                result.innerHTML += '<p style="color:green;">✅ papersData 已定义</p>';
+            } else {
+                result.innerHTML += '<p style="color:red;">❌ papersData 未定义</p>';
+            }
+            if (typeof glossaryData !== 'undefined') {
+                result.innerHTML += '<p style="color:green;">✅ glossaryData 已定义，共 ' + glossaryData.length + ' 条</p>';
+            } else {
+                result.innerHTML += '<p style="color:red;">❌ glossaryData 未定义</p>';
+            }
+            if (typeof modelsData !== 'undefined') {
+                result.innerHTML += '<p style="color:green;">✅ modelsData 已定义，共 ' + modelsData.length + ' 个</p>';
+            } else {
+                result.innerHTML += '<p style="color:red;">❌ modelsData 未定义</p>';
+            }
+        } catch (e) {
+            result.innerHTML += '<p style="color:red;">❌ 错误: ' + e.message + '</p>';
+        }
+    </script>
+</body>
+</html>

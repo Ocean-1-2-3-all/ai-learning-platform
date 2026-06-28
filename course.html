@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程学习 - AI 大模型学习平台</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="course.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 课程学习全屏界面 -->
+    <div class="course-page" id="coursePage">
+        <!-- 顶部导航栏 -->
+        <header class="course-topbar">
+            <button class="course-back-btn" onclick="exitCourse()" title="返回学习中心">
+                <i class="fas fa-arrow-left"></i>
+                <span>返回</span>
+            </button>
+            <div class="course-progress-wrap">
+                <div class="course-progress-bar">
+                    <div class="course-progress-fill" id="courseProgressBar"></div>
+                </div>
+                <span class="course-progress-text" id="courseProgressText">第 1 章 / 共 5 章</span>
+            </div>
+            <div class="course-topbar-actions">
+                <button class="course-icon-btn" onclick="toggleSidebar()" title="章节导航">
+                    <i class="fas fa-list"></i>
+                </button>
+                <button class="course-icon-btn" onclick="toggleTheme()" title="切换主题">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="course-body">
+            <!-- 左侧章节导航侧边栏 -->
+            <aside class="course-sidebar" id="courseSidebar">
+                <div class="course-sidebar-header">
+                    <i class="fas fa-book"></i>
+                    <span id="sidebarCourseTitle">课程标题</span>
+                </div>
+                <nav class="course-sidebar-nav" id="courseSidebarNav">
+                    <!-- 动态生成章节列表 -->
+                </nav>
+            </aside>
+
+            <!-- 侧边栏遮罩 -->
+            <div class="course-sidebar-overlay" id="courseSidebarOverlay" onclick="toggleSidebar()"></div>
+
+            <!-- 主内容区 -->
+            <main class="course-main">
+                <article class="course-content" id="courseContent">
+                    <!-- 动态生成章节内容 -->
+                </article>
+
+                <!-- 底部导航 -->
+                <div class="course-bottom-nav">
+                    <button class="btn btn-outline" id="prevBtn" onclick="prevChapter()">
+                        <i class="fas fa-arrow-left"></i> 上一章
+                    </button>
+                    <div class="course-bottom-center">
+                        <span id="chapterIndicator">1 / 5</span>
+                    </div>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextChapter()">
+                        下一章 <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 引入数据 -->
+    <script src="data.js"></script>
+    <script src="course.js"></script>
+</body>
+</html>

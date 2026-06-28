@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>调试页面</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a2e; color: #eee; }
+        .ok { color: #0f0; }
+        .err { color: #f00; }
+        .section { margin: 10px 0; padding: 10px; border: 1px solid #444; }
+    </style>
+</head>
+<body>
+    <h1>data.js 加载调试</h1>
+    <div id="result">正在测试...</div>
+
+    <script>
+        // 捕获全局错误
+        window.onerror = function(msg, url, line, col, err) {
+            var r = document.getElementById('result');
+            r.innerHTML += '<div class="err">❌ JS 错误: ' + msg + '<br>位置: 行' + line + ' 列' + col + '<br>文件: ' + url + '</div>';
+            return true;
+        };
+
+        // 尝试加载 data.js
+        var scripts = ['data.js'];
+        var log = document.getElementById('result');
+        log.innerHTML += '<div class="section">开始加载 data.js...</div>';
+
+        var s = document.createElement('script');
+        s.src = 'data.js';
+        s.onload = function() {
+            log.innerHTML += '<div class="section"><span class="ok">✅ data.js 加载成功</span></div>';
+            checkVars();
+        };
+        s.onerror = function() {
+            log.innerHTML += '<div class="section"><span class="err">❌ data.js 加载失败（404 或网络错误）</span></div>';
+        };
+        document.head.appendChild(s);
+
+        function checkVars() {
+            var div = document.createElement('div');
+            div.className = 'section';
+            var html = '<h3>变量检查：</h3>';
+            if (typeof fullCoursesData !== 'undefined') {
+                html += '<div class="ok">✅ fullCoursesData 已定义，长度 = ' + fullCoursesData.length + '</div>';
+            } else {
+                html += '<div class="err">❌ fullCoursesData 未定义！</div>';
+            }
+            if (typeof papersData !== 'undefined') {
+                html += '<div class="ok">✅ papersData 已定义</div>';
+            } else {
+                html += '<div class="err">❌ papersData 未定义！</div>';
+            }
+            div.innerHTML = html;
+            log.appendChild(div);
+        }
+    </script>
+</body>
+</html>

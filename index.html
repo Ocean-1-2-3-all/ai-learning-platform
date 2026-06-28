@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 大模型全栈学习平台 - 完整版</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 本地化字体和图标，避免CDN加载慢 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script>
+        // 预加载关键字体
+        if('fonts'in document){document.fonts.load('900 1em "Font Awesome 6 Free"');}
+    </script>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="neural-network">
+                <div class="node n1"></div>
+                <div class="node n2"></div>
+                <div class="node n3"></div>
+                <div class="node n4"></div>
+                <div class="node n5"></div>
+            </div>
+            <h2>AI 学习平台加载中...</h2>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主界面（初始隐藏，由 JS 显示；若 JS 失败则 3 秒后强制显示） -->
+    <div id="app" style="display:none; opacity:0; transition: opacity 0.5s ease;">
+        <!-- 顶部导航 -->
+        <nav class="navbar">
+            <div class="nav-brand" onclick="navigateTo('home')" style="cursor:pointer;">
+                <i class="fas fa-brain"></i>
+                <span>AI 大模型学习平台</span>
+            </div>
+            <div class="nav-links">
+                <a href="javascript:void(0)" class="nav-link active" data-section="home">
+                    <i class="fas fa-home"></i> 首页
+                </a>
+                <a href="javascript:void(0)" class="nav-link" data-section="learn">
+                    <i class="fas fa-book"></i> 学习中心
+                </a>
+                <a href="javascript:void(0)" class="nav-link" data-section="models">
+                    <i class="fas fa-microchip"></i> 模型库
+                </a>
+                <a href="javascript:void(0)" class="nav-link" data-section="playground">
+                    <i class="fas fa-play-circle"></i> AI 实验室
+                </a>
+                <a href="javascript:void(0)" class="nav-link" data-section="quiz">
+                    <i class="fas fa-question-circle"></i> 知识测验
+                </a>
+                <a href="javascript:void(0)" class="nav-link" data-section="compare">
+                    <i class="fas fa-balance-scale"></i> 模型对比
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-theme" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <i class="fas fa-user-circle"></i>
+                    <span>学习者</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 首页部分 -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-particles" id="particles"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">探索 AI 大模型</span>
+                        <br>全栈学习之旅
+                    </h1>
+                    <p class="hero-subtitle">
+                        从基础概念到高级应用，系统化学习大语言模型、多模态模型、Agent 等前沿技术<br>
+                        内含 <strong>30+ 篇经典论文</strong>、<strong>完整课程内容</strong>、<strong>交互式练习</strong>
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="8">0</span>
+                            <span class="stat-label">完整课程</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="30">0</span>
+                            <span class="stat-label">经典论文</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="50">0</span>
+                            <span class="stat-label">实战练习</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="100">0</span>
+                            <span class="stat-label">AI 术语</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="navigateTo('learn')">
+                            <i class="fas fa-rocket"></i> 开始学习
+                        </button>
+                        <button class="btn btn-outline btn-lg" onclick="navigateTo('models')">
+                            <i class="fas fa-microchip"></i> 探索模型
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="model-3d">
+                        <div class="cube">
+                            <div class="cube-face front">LLM</div>
+                            <div class="cube-face back">GPT</div>
+                            <div class="cube-face right">Agent</div>
+                            <div class="cube-face left">RAG</div>
+                            <div class="cube-face top">ML</div>
+                            <div class="cube-face bottom">AI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习路径 -->
+            <div class="container">
+                <div class="section-header">
+                    <h2>推荐学习路径</h2>
+                    <p>按照结构化路径，循序渐进掌握 AI 大模型技术</p>
+                </div>
+                <div class="learning-paths">
+                    <div class="path-card" onclick="navigateTo('learn')">
+                        <div class="path-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>第一阶段：基础入门</h3>
+                        <p>AI 基本概念、神经网络、Transformer 架构原理</p>
+                        <div class="path-topics">
+                            <span class="topic-tag">AI 基础</span>
+                            <span class="topic-tag">神经网络</span>
+                            <span class="topic-tag">Transformer</span>
+                        </div>
+                        <div class="path-progress">
+                            <div class="progress" style="width: 0%"></div>
+                        </div>
+                        <span class="path-level">预计 2 周</span>
+                    </div>
+                    <div class="path-card" onclick="navigateTo('learn')">
+                        <div class="path-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>第二阶段：进阶实战</h3>
+                        <p>Prompt Engineering、RAG、Fine-tuning、模型部署</p>
+                        <div class="path-topics">
+                            <span class="topic-tag">提示工程</span>
+                            <span class="topic-tag">RAG</span>
+                            <span class="topic-tag">微调</span>
+                        </div>
+                        <div class="path-progress">
+                            <div class="progress" style="width: 0%"></div>
+                        </div>
+                        <span class="path-level">预计 4 周</span>
+                    </div>
+                    <div class="path-card" onclick="navigateTo('learn')">
+                        <div class="path-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>第三阶段：高级专家</h3>
+                        <p>多模态模型、Agent 开发、模型优化与蒸馏</p>
+                        <div class="path-topics">
+                            <span class="topic-tag">多模态</span>
+                            <span class="topic-tag">Agent</span>
+                            <span class="topic-tag">模型优化</span>
+                        </div>
+                        <div class="path-progress">
+                            <div class="progress" style="width: 0%"></div>
+                        </div>
+                        <span class="path-level">预计 6 周</span>
+                    </div>
+                </div>
+
+                <!-- 最新论文推荐 -->
+                <div class="section-header" style="margin-top: 4rem;">
+                    <h2>必读经典论文</h2>
+                    <p>精读 AI 领域的奠基性论文，理解技术演进脉络</p>
+                </div>
+                <div class="featured-papers">
+                    <div class="featured-paper-card" onclick="openPaperModal(papersData.foundation[0])">
+                        <div class="paper-badge">必读</div>
+                        <h4>Attention Is All You Need</h4>
+                        <p class="paper-authors">Vaswani et al., 2017</p>
+                        <p class="paper-summary">Transformer 奠基之作，提出 Self-Attention 机制，开启大模型时代。</p>
+                        <div class="paper-meta">
+                            <span><i class="fas fa-quote-right"></i> 引用 10万+</span>
+                            <span><i class="fas fa-star"></i> 必读</span>
+                        </div>
+                    </div>
+                    <div class="featured-paper-card" onclick="openPaperModal(papersData.foundation[4])">
+                        <div class="paper-badge">必读</div>
+                        <h4>GPT-3: Language Models are Few-Shot Learners</h4>
+                        <p class="paper-authors">Brown et al., 2020</p>
+                        <p class="paper-summary">1750亿参数，展示惊人的 Few-shot 学习能力，引发大模型热潮。</p>
+                        <div class="paper-meta">
+                            <span><i class="fas fa-quote-right"></i> 引用 2.5万+</span>
+                            <span><i class="fas fa-star"></i> 必读</span>
+                        </div>
+                    </div>
+                    <div class="featured-paper-card" onclick="openPaperModal(papersData.promptEngineering[0])">
+                        <div class="paper-badge">热门</div>
+                        <h4>Chain-of-Thought Prompting</h4>
+                        <p class="paper-authors">Wei et al., 2022</p>
+                        <p class="paper-summary">提出思维链提示，让模型展示推理步骤，显著提升复杂任务性能。</p>
+                        <div class="paper-meta">
+                            <span><i class="fas fa-quote-right"></i> 引用 5000+</span>
+                            <span><i class="fas fa-star"></i> 必读</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 学习中心 -->
+        <section id="learn" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-book"></i> 学习中心</h2>
+                    <p>系统化课程内容 · 经典论文精读 · 交互式练习</p>
+                </div>
+                
+                <div class="learn-tabs">
+                    <button class="learn-tab active" data-tab="courses-panel">
+                        <i class="fas fa-graduation-cap"></i> 课程学习
+                    </button>
+                    <button class="learn-tab" data-tab="papers-panel">
+                        <i class="fas fa-file-alt"></i> 论文精读
+                    </button>
+                    <button class="learn-tab" data-tab="glossary-panel">
+                        <i class="fas fa-spell-check"></i> 术语词典
+                    </button>
+                    <button class="learn-tab" data-tab="resources-panel">
+                        <i class="fas fa-link"></i> 学习资源
+                    </button>
+                </div>
+                
+                <!-- 课程面板 -->
+                <div class="learn-panel active" id="courses-panel">
+                    <div class="course-filters">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="basic">基础</button>
+                        <button class="filter-btn" data-filter="intermediate">进阶</button>
+                        <button class="filter-btn" data-filter="advanced">高级</button>
+                        <button class="filter-btn" data-filter="rag">RAG</button>
+                        <button class="filter-btn" data-filter="agent">Agent</button>
+                    </div>
+                    <div class="courses-grid" id="coursesGrid"></div>
+                </div>
+                
+                <!-- 论文面板 -->
+                <div class="learn-panel" id="papers-panel">
+                    <div class="paper-filters">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="foundation">基础架构</button>
+                        <button class="filter-btn" data-filter="promptEngineering">提示工程</button>
+                        <button class="filter-btn" data-filter="rag">RAG</button>
+                        <button class="filter-btn" data-filter="fineTuning">微调</button>
+                        <button class="filter-btn" data-filter="multimodal">多模态</button>
+                        <button class="filter-btn" data-filter="agent">Agent</button>
+                    </div>
+                    <div class="papers-grid" id="papersGrid"></div>
+                </div>
+                
+                <!-- 术语面板 -->
+                <div class="learn-panel" id="glossary-panel">
+                    <div class="glossary-search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="glossarySearch" placeholder="搜索 AI 术语..." oninput="filterGlossary(this.value)">
+                    </div>
+                    <div class="glossary-year-filters">
+                        <button class="glossary-year-btn active" data-year="all" onclick="setGlossaryYear('all')">全部</button>
+                        <button class="glossary-year-btn" data-year="1950s" onclick="setGlossaryYear('1950s')">1950s</button>
+                        <button class="glossary-year-btn" data-year="1980s" onclick="setGlossaryYear('1980s')">1980s</button>
+                        <button class="glossary-year-btn" data-year="2000s" onclick="setGlossaryYear('2000s')">2000s</button>
+                        <button class="glossary-year-btn" data-year="2013" onclick="setGlossaryYear('2013')">~2015</button>
+                        <button class="glossary-year-btn" data-year="2017" onclick="setGlossaryYear('2017')">2017</button>
+                        <button class="glossary-year-btn" data-year="2018" onclick="setGlossaryYear('2018')">2018-2019</button>
+                        <button class="glossary-year-btn" data-year="2020" onclick="setGlossaryYear('2020')">2020-2021</button>
+                        <button class="glossary-year-btn" data-year="2022" onclick="setGlossaryYear('2022')">2022-2023</button>
+                    </div>
+                    <div class="glossary-grid" id="glossaryGrid"></div>
+                </div>
+                
+                <!-- 资源面板 -->
+                <div class="learn-panel" id="resources-panel">
+                    <div class="resources-container" id="resourcesContainer"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模型库 -->
+        <section id="models" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-microchip"></i> AI 模型库</h2>
+                    <p>探索各类主流 AI 大模型，了解架构、参数和应用场景</p>
+                </div>
+                <div class="model-filters">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="llm">大语言模型</button>
+                    <button class="filter-btn" data-filter="image">图像生成</button>
+                    <button class="filter-btn" data-filter="audio">音频处理</button>
+                    <button class="filter-btn" data-filter="video">视频生成</button>
+                    <button class="filter-btn" data-filter="code">代码模型</button>
+                    <button class="filter-btn" data-filter="multimodal">多模态</button>
+                </div>
+                <div class="models-grid" id="modelsGrid"></div>
+            </div>
+        </section>
+
+        <!-- AI 实验室 -->
+        <section id="playground" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-flask"></i> AI 实验室</h2>
+                    <p>在线体验 AI 能力，支持对话、代码生成、翻译等多种功能</p>
+                </div>
+                <div class="playground-container">
+                    <div class="playground-sidebar">
+                        <h3><i class="fas fa-sliders-h"></i> 模型设置</h3>
+                        <div class="setting-group">
+                            <label>选择模型</label>
+                            <select id="modelSelect" class="form-select">
+                                <option value="gpt-4">GPT-4 (模拟)</option>
+                                <option value="claude">Claude 3 (模拟)</option>
+                                <option value="gemini">Gemini (模拟)</option>
+                                <option value="llama">LLaMA 3 (模拟)</option>
+                                <option value="custom">自定义回复</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label>温度 (Temperature): <span id="tempValue">0.7</span></label>
+                            <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7" class="form-range">
+                        </div>
+                        <div class="setting-group">
+                            <label>最大令牌数: <span id="tokenValue">500</span></label>
+                            <input type="range" id="maxTokens" min="50" max="2000" step="50" value="500" class="form-range">
+                        </div>
+                        <div class="setting-group">
+                            <label>系统提示词</label>
+                            <textarea id="systemPrompt" class="form-textarea" rows="3" placeholder="输入系统提示词...">你是一个专业的 AI 助手，擅长回答关于大模型的问题。请用清晰、准确的方式回答。</textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="clearChat()" style="width:100%;margin-top:1rem;">
+                            <i class="fas fa-trash"></i> 清除对话
+                        </button>
+                    </div>
+                    <div class="playground-chat">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message system-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p><strong>欢迎来到 AI 实验室！</strong></p>
+                                    <p>请选择模型并设置参数，然后开始与 AI 对话。你可以：</p>
+                                    <ul style="margin-top:0.5rem;padding-left:1.5rem;">
+                                        <li>询问 AI 相关问题</li>
+                                        <li>让 AI 解释技术概念</li>
+                                        <li>请求代码示例</li>
+                                        <li>使用提示词模板（下方标签页）</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <div class="input-tools">
+                                <button class="tool-btn" title="上传图片（演示）" onclick="showToast('图像上传功能演示中，实际使用时可接入多模态模型', 'info')">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                                <button class="tool-btn" title="上传文件（演示）" onclick="showToast('文件上传功能演示中', 'info')">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <button class="tool-btn" title="语音输入（演示）" onclick="showToast('语音输入功能演示中', 'info')">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <textarea id="userInput" class="chat-input" placeholder="输入你的问题... (Enter 发送，Shift+Enter 换行)" rows="1"></textarea>
+                                <button class="btn-send" onclick="sendMessage()" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 额外功能区域 -->
+                <div class="playground-features" style="margin-top: 2rem;">
+                    <div class="feature-tabs">
+                        <button class="feature-tab active" data-tab="prompt-lib">提示词模板库</button>
+                        <button class="feature-tab" data-tab="code-gen">代码生成器</button>
+                        <button class="feature-tab" data-tab="translation">智能翻译</button>
+                        <button class="feature-tab" data-tab="summary">文本摘要</button>
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-panel active" id="prompt-lib">
+                            <h3><i class="fas fa-lightbulb"></i> 提示词模板库</h3>
+                            <p style="color:var(--text-secondary);margin-bottom:1rem;">点击模板可自动填入输入框</p>
+                            <div class="prompt-templates">
+                                <div class="prompt-card" onclick="usePrompt(this)">
+                                    <h4><i class="fas fa-pen-fancy"></i> 创意写作助手</h4>
+                                    <p>你是一位出色的创意写作专家。请帮我写一篇关于"{主题}"的文章。
+
+要求：
+1. 风格生动有趣，吸引读者
+2. 包含具体的例子和案例
+3. 结构清晰，逻辑连贯
+4. 字数约 {字数} 字
+
+请开始你的创作。</p>
+                                </div>
+                                <div class="prompt-card" onclick="usePrompt(this)">
+                                    <h4><i class="fas fa-code"></i> 代码解释器</h4>
+                                    <p>请作为一位资深程序员，帮我理解和优化以下代码：
+
+```{语言}
+{代码}
+```
+
+请从以下几个方面进行分析：
+1. 代码的功能和逻辑
+2. 时间复杂度和空间复杂度
+3. 可以优化的地方
+4. 给出优化后的代码
+5. 相关的最佳实践建议</p>
+                                </div>
+                                <div class="prompt-card" onclick="usePrompt(this)">
+                                    <h4><i class="fas fa-graduation-cap"></i> 知识讲解器</h4>
+                                    <p>请用简单易懂的方式解释"{概念}"。
+
+要求：
+1. 使用生活中的类比来帮助理解
+2. 分步骤说明，循序渐进
+3. 提供 2-3 个具体的例子
+4. 指出常见的误区
+5. 给出一道练习题供我巩固
+
+让一个没有相关背景的人也能听懂。</p>
+                                </div>
+                                <div class="prompt-card" onclick="usePrompt(this)">
+                                    <h4><i class="fas fa-lightbulb"></i> 头脑风暴助手</h4>
+                                    <p>请针对"{问题或主题}"进行头脑风暴。
+
+要求：
+1. 提供至少 10 个创意方案或解决思路
+2. 每个方案简要说明可行性和优缺点
+3. 推荐最佳方案并说明理由
+4. 对推荐方案进行更详细的设计
+
+请放开思路，不要受限于常规思维。</p>
+                                </div>
+                                <div class="prompt-card" onclick="usePrompt(this)">
+                                    <h4><i class="fas fa-robot"></i> AI 概念解释</h4>
+                                    <p>请详细解释 AI 大模型中的"{术语}"概念。
+
+内容包括：
+1. 基本定义是什么？
+2. 为什么这个概念重要？
+3. 它是如何工作的？（技术原理）
+4. 有哪些典型应用场景？
+5. 相关的论文或工作有哪些？
+6. 当前的局限性和未来方向
+
+请用通俗易懂的语言，同时保留技术准确性。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="feature-panel" id="code-gen">
+                            <h3><i class="fas fa-magic"></i> AI 代码生成器</h3>
+                            <p style="color:var(--text-secondary);margin-bottom:1rem;">描述你需要的功能，AI 将生成完整的代码</p>
+                            <div class="code-gen-container">
+                                <div class="code-input">
+                                    <label>描述你需要的代码功能：</label>
+                                    <textarea id="codeDescription" class="form-textarea" rows="4" placeholder="例如：用 Python 写一个爬虫，抓取豆瓣电影 Top250 的信息并保存到 CSV 文件"></textarea>
+                                    <div class="code-options">
+                                        <select id="codeLanguage" class="form-select">
+                                            <option value="python">Python</option>
+                                            <option value="javascript">JavaScript</option>
+                                            <option value="java">Java</option>
+                                            <option value="cpp">C++</option>
+                                            <option value="go">Go</option>
+                                        </select>
+                                        <select id="codeStyle" class="form-select">
+                                            <option value="functional">函数式</option>
+                                            <option value="oop">面向对象</option>
+                                            <option value="procedural">过程式</option>
+                                        </select>
+                                        <button class="btn btn-primary" onclick="generateCode()">
+                                            <i class="fas fa-magic"></i> 生成代码
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="code-output" id="codeOutput">
+                                    <div class="code-placeholder">
+                                        <i class="fas fa-code"></i>
+                                        <p>在左侧描述功能并选择语言，然后点击"生成代码"</p>
+                                        <p style="font-size:0.85rem;margin-top:0.5rem;">生成的代码将显示在这里，支持一键复制</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="feature-panel" id="translation">
+                            <h3><i class="fas fa-language"></i> 智能翻译助手</h3>
+                            <div class="translation-container">
+                                <div class="translation-header">
+                                    <select id="sourceLang" class="form-select">
+                                        <option value="auto">自动检测</option>
+                                        <option value="zh">中文</option>
+                                        <option value="en">英文</option>
+                                        <option value="ja">日语</option>
+                                        <option value="ko">韩语</option>
+                                        <option value="fr">法语</option>
+                                    </select>
+                                    <button class="btn btn-outline" style="padding:0.5rem;" onclick="swapLanguages()">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </button>
+                                    <select id="targetLang" class="form-select">
+                                        <option value="en">英文</option>
+                                        <option value="zh">中文</option>
+                                        <option value="ja">日语</option>
+                                        <option value="ko">韩语</option>
+                                        <option value="fr">法语</option>
+                                    </select>
+                                </div>
+                                <div class="translation-area">
+                                    <textarea id="translateInput" class="form-textarea" rows="6" placeholder="输入要翻译的文本..."></textarea>
+                                    <button class="btn btn-primary" onclick="translateText()" style="width:100%;">
+                                        <i class="fas fa-language"></i> 翻译
+                                    </button>
+                                    <textarea id="translateOutput" class="form-textarea" rows="6" placeholder="翻译结果..." readonly></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="feature-panel" id="summary">
+                            <h3><i class="fas fa-compress-alt"></i> 文本摘要生成</h3>
+                            <p style="color:var(--text-secondary);margin-bottom:1rem;">输入长文本，AI 将生成简洁的摘要</p>
+                            <div class="summary-container">
+                                <textarea id="summaryInput" class="form-textarea" rows="10" placeholder="粘贴需要摘要的长文本..."></textarea>
+                                <div style="display:flex;gap:1rem;margin:1rem 0;">
+                                    <label style="display:flex;align-items:center;gap:0.5rem;">
+                                        <input type="radio" name="summaryType" value="brief" checked> 简短摘要
+                                    </label>
+                                    <label style="display:flex;align-items:center;gap:0.5rem;">
+                                        <input type="radio" name="summaryType" value="detailed"> 详细摘要
+                                    </label>
+                                    <label style="display:flex;align-items:center;gap:0.5rem;">
+                                        <input type="radio" name="summaryType" value="bullets"> 要点列表
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary" onclick="generateSummary()" style="width:100%;">
+                                    <i class="fas fa-compress-alt"></i> 生成摘要
+                                </button>
+                                <textarea id="summaryOutput" class="form-textarea" rows="8" placeholder="摘要结果..." readonly style="margin-top:1rem;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 知识测验 -->
+        <section id="quiz" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-question-circle"></i> 知识测验</h2>
+                    <p>测试你对 AI 大模型的理解程度，巩固学习内容</p>
+                </div>
+                <div class="quiz-container" id="quizContainer">
+                    <div class="quiz-welcome" id="quizWelcome">
+                        <div class="quiz-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>准备测试你的 AI 知识？</h3>
+                        <p>选择测验类别和难度开始挑战</p>
+                        <div class="quiz-settings">
+                            <div class="setting-group">
+                                <label>测验类别</label>
+                                <select id="quizCategory" class="form-select">
+                                    <option value="foundation">AI 基础知识</option>
+                                    <option value="architecture">Transformer 架构</option>
+                                    <option value="prompt">提示工程</option>
+                                    <option value="rag">RAG 检索增强</option>
+                                    <option value="finetuning">模型微调</option>
+                                    <option value="agent">AI Agent</option>
+                                </select>
+                            </div>
+                            <div class="setting-group">
+                                <label>难度级别</label>
+                                <div class="difficulty-selector">
+                                    <button class="diff-btn active" data-diff="easy">简单</button>
+                                    <button class="diff-btn" data-diff="medium">中等</button>
+                                    <button class="diff-btn" data-diff="hard">困难</button>
+                                </div>
+                            </div>
+                            <div class="setting-group">
+                                <label>题目数量</label>
+                                <div class="question-count">
+                                    <button class="count-btn" data-count="5">5题</button>
+                                    <button class="count-btn active" data-count="10">10题</button>
+                                    <button class="count-btn" data-count="20">20题</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="startQuiz()">
+                            <i class="fas fa-play"></i> 开始测验
+                        </button>
+                    </div>
+                    <div class="quiz-active" id="quizActive" style="display:none;">
+                        <div class="quiz-header">
+                            <div class="quiz-progress-info">
+                                <span>题目 <span id="currentQuestion">1</span>/<span id="totalQuestions">10</span></span>
+                                <span class="quiz-timer"><i class="fas fa-clock"></i> <span id="quizTimer">00:00</span></span>
+                            </div>
+                            <div class="quiz-progress-bar">
+                                <div class="progress" id="quizProgressBar"></div>
+                            </div>
+                        </div>
+                        <div class="quiz-question" id="quizQuestion"></div>
+                        <div class="quiz-options" id="quizOptions"></div>
+                        <div class="quiz-actions">
+                            <button class="btn btn-outline" onclick="prevQuestion()" id="prevBtn" disabled>
+                                <i class="fas fa-arrow-left"></i> 上一题
+                            </button>
+                            <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">
+                                下一题 <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="quiz-result" id="quizResult" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模型对比 -->
+        <section id="compare" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-balance-scale"></i> 模型对比工具</h2>
+                    <p>并排比较不同 AI 模型的性能、特点和适用场景</p>
+                </div>
+                <div class="compare-container">
+                    <div class="compare-selector">
+                        <h3><i class="fas fa-check-square"></i> 选择要对比的模型</h3>
+                        <p style="color:var(--text-secondary);margin-bottom:1rem;">至少选择 2 个模型</p>
+                        <div class="model-selector-grid">
+                            <label class="model-checkbox">
+                                <input type="checkbox" value="gpt4" onchange="updateCompare()" checked>
+                                <span class="checkmark"></span>
+                                GPT-4
+                            </label>
+                            <label class="model-checkbox">
+                                <input type="checkbox" value="claude" onchange="updateCompare()" checked>
+                                <span class="checkmark"></span>
+                                Claude 3
+                            </label>
+                            <label class="model-checkbox">
+                                <input type="checkbox" value="gemini" onchange="updateCompare()" checked>
+                                <span class="checkmark"></span>
+                                Gemini Ultra
+                            </label>
+                            <label class="model-checkbox">
+                                <input type="checkbox" value="llama" onchange="updateCompare()">
+                                <span class="checkmark"></span>
+                                LLaMA 3
+                            </label>
+                            <label class="model-checkbox">
+                                <input type="checkbox" value="qwen" onchange="updateCompare()">
+                                <span class="checkmark"></span>
+                                通义千问
+                            </label>
+                            <label class="model-checkbox">
+                                <input type="checkbox" value="ernie" onchange="updateCompare()">
+                                <span class="checkmark"></span>
+                                文心一言
+                            </label>
+                        </div>
+                    </div>
+                    <div class="compare-result" id="compareResult">
+                        <table class="compare-table" id="compareTable">
+                            <!-- 动态生成 -->
+                        </table>
+                    </div>
+                    <div class="radar-container" id="radarContainer" style="display:none;margin-top:2rem;">
+                        <h3><i class="fas fa-chart-pie"></i> 多维度能力对比雷达图</h3>
+                        <canvas id="radarChart" width="600" height="400"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4><i class="fas fa-brain"></i> AI 学习平台</h4>
+                        <p>致力于提供最全面的 AI 大模型学习资源，包含经典论文、完整课程、交互练习。</p>
+                        <p style="margin-top:0.5rem;">📧 联系：aicontact@example.com</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>学习模块</h4>
+                        <a href="javascript:void(0)" onclick="navigateTo('learn')">课程学习</a>
+                        <a href="javascript:void(0)" onclick="navigateTo('learn')">论文精读</a>
+                        <a href="javascript:void(0)" onclick="navigateTo('models')">模型库</a>
+                        <a href="javascript:void(0)" onclick="navigateTo('playground')">AI 实验室</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>学习资源</h4>
+                        <a href="https://huggingface.co" target="_blank">Hugging Face</a>
+                        <a href="https://arxiv.org" target="_blank">arXiv 论文库</a>
+                        <a href="https://paperswithcode.com" target="_blank">Papers With Code</a>
+                        <a href="https://github.com" target="_blank">GitHub</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>关注我们</h4>
+                        <div class="social-links">
+                            <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+                            <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                        <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">
+                            扫码关注公众号获取最新内容
+                        </p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 AI 大模型学习平台 | 本平台仅供学习使用 | 论文数据来源于公开渠道</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 课程学习模态框 -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 id="courseModalTitle">课程标题</h3>
+                <button class="modal-close" onclick="closeModal('courseModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="courseModalBody">
+                <!-- 课程内容动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 论文详情模态框 -->
+    <div class="modal" id="paperModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 id="paperModalTitle">论文标题</h3>
+                <button class="modal-close" onclick="closeModal('paperModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="paperModalBody">
+                <!-- 论文内容动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 遮罩 -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeAllModals()"></div>
+
+    <!-- 通知容器 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- 引入数据文件 -->
+    <script src="data.js"></script>
+    <!-- 引入主应用脚本 -->
+    <script src="app.js"></script>
+    <!-- Fallback：若 3 秒后 app 仍未显示，强制显示并报告错误 -->
+    <script>
+        setTimeout(function() {
+            var app = document.getElementById('app');
+            var loader = document.getElementById('loader');
+            if (app && app.style.display === 'none') {
+                // JS 未成功执行，强制显示
+                if (loader) loader.style.display = 'none';
+                app.style.display = 'block';
+                app.style.opacity = '1';
+                // 显示错误信息
+                app.innerHTML = '<div style="padding:3rem;text-align:center;color:#e74c3c;">' +
+                    '<i class="fas fa-exclamation-triangle" style="font-size:3rem;display:block;margin-bottom:1rem;"></i>' +
+                    '<h2>页面加载出错</h2>' +
+                    '<p style="color:#555;margin:1rem 0;">可能原因：data.js 语法错误，或浏览器不支持某些 JS 特性。</p>' +
+                    '<p style="font-size:0.85rem;color:#888;">请按 F12 打开控制台查看详细错误。</p>' +
+                    '</div>' + app.innerHTML;
+            }
+        }, 3000);
+    </script>
+
+</body>
+</html>
